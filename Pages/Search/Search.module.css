@@ -1,0 +1,45 @@
+.wrapper{
+    background-color: black;
+    max-inline-size: 800px;
+    margin-inline: auto;
+    height: 90vh;
+    overflow-y: scroll;
+    color: white;
+}
+
+.wrapper::-webkit-scrollbar {
+    width: 8px;
+}
+
+.wrapper::-webkit-scrollbar-track {
+    background: black;
+}
+
+.wrapper::-webkit-scrollbar-thumb {
+    background: black;
+    border-radius: 4px;
+}
+
+.title{
+    color: white;
+    font-size: 3em;
+}
+
+.searchBox {
+    display: flex;
+    flex-direction: row;
+    font-size: 1.5em;
+    color: white;
+    margin: 1em;
+    border-radius: 8px;
+    background-color: #3c3c3c;
+    width: 93%;
+}
+
+.profileImage {
+    width: 1em;
+    height: 1em;
+    border-radius: 25px;
+    background-color: green;
+}
+

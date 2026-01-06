@@ -1,0 +1,25 @@
+.wrapper{
+    display: flex;
+    flex-direction: row;
+    background-color: #3c3c3c;
+    color: white;
+    border-radius: 8px;
+    font-size: 3em;
+    padding:0.2em;
+    margin-bottom: 0.2em;
+}
+.wrapper:hover{
+    cursor: pointer;
+}
+
+.image{
+    width: 1em;
+    height: 1em;
+    border-radius: 25px;
+    background-color:green;
+}
+
+.name{
+    background-color: #3c3c3c;
+    margin-left: 1em;
+}

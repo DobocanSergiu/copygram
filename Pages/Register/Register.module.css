@@ -1,0 +1,60 @@
+.wrapper{
+    background-color: black;
+    max-inline-size: 800px;
+    margin-inline: auto;
+    height: 98vh;
+    overflow-y: scroll;
+    color: white;
+}
+
+.wrapper::-webkit-scrollbar {
+    width: 8px;
+}
+
+.wrapper::-webkit-scrollbar-track {
+    background: black;
+}
+
+.wrapper::-webkit-scrollbar-thumb {
+    background: black;
+    border-radius: 4px;
+}
+
+.centeringDiv{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.title{
+    font-size: 4em;
+    margin-bottom: 1em;
+    font-weight: bold;
+}
+
+.textInputField{
+    font-size: 1.5em;
+    background-color: #3c3c3c;
+    color: white;
+    padding: 0.3em;
+    margin-bottom: 1em;
+    border-radius: 8px;
+}
+
+.registerButton{
+    background: #4150f7;
+    margin-top: 1em;
+    font-size: 1.5em;
+    padding: 0.5em;
+    border-radius: 15px;
+    color: white;
+    margin-bottom:1em;
+}
+
+.loginLink{
+    font-size: 1.5em;
+    color: white;
+
+}

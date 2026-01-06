@@ -1,0 +1,30 @@
+.wrapper{
+    display: flex;
+    align-items: center;
+    color: white;
+    justify-content: space-between;
+    max-inline-size: 800px;
+    background-color: black;
+    margin-inline: auto;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+}
+
+.iconStyle{
+    width: 3em;
+}
+
+.iconStyle:hover{
+    cursor: pointer;
+}
+.profilePictureIcon{
+    background-color: green;
+    width: 3em;
+    height: 3em;
+    border-radius:25px;
+}
+.profilePictureIcon:hover{
+    cursor: pointer;
+}

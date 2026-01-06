@@ -1,0 +1,29 @@
+.wrapper{
+    display: flex;
+    flex-direction: row;
+    background-color: #3c3c3c;
+    padding-bottom: 1em;
+}
+
+.profileImage{
+    min-width: 50px;
+    min-height: 50px;
+    border-radius: 25px;
+    background-color: white;
+}
+
+.textBox{
+    display: flex;
+    flex-direction: column;
+    margin-left: 1em;
+    background-color: #3c3c3c;
+}
+
+.posterName{
+    font-size: 1.5em;
+    background-color: #3c3c3c;
+}
+
+.commentText{
+    background-color: #3c3c3c;
+}

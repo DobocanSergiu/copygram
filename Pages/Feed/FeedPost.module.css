@@ -1,0 +1,65 @@
+.wrapper{
+    color:white;
+}
+.header{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-left: 1em;
+    padding-right: 1em;
+    padding-top: 0.5em;
+    padding-bottom: 0.5em;
+    border-top:solid #3B3B3B 1px;
+    border-bottom:solid #3B3B3B 1px;
+}
+
+.profilePicture{
+    background-color: yellow;
+    width: 3em;
+    height: 3em;
+    border-radius: 25px;
+}
+
+.profilePicture:hover{
+    cursor: pointer;
+}
+
+.posterName
+{
+    font-size:1.3em;
+}
+.posterName:hover{
+    cursor:pointer;
+}
+.imageDiv{
+    height: 30em;
+}
+
+.image{
+    width:100%;
+    height: 100%;
+    object-fit:contain;
+}
+.image:hover{
+    cursor: pointer;
+}
+
+.interactionBar{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-left: 2em;
+}
+.interactionBarIcons{
+width: 1.6em;
+}
+.interactionBarIcons:hover{
+cursor: pointer;
+}
+.postDescription{
+    overflow:hidden;
+    word-break: break-word;
+    -webkit-line-clamp: 3;
+    padding-top: 1em;
+    padding-left: 2em;
+}
