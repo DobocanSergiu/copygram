@@ -17,7 +17,8 @@ function App() {
     <>
         <BrowserRouter>
             <Routes>
-                    <Route path="/feed" element={<Feed/>}></Route>
+                <Route path="/" element={<Login/>}></Route>
+                <Route path="/feed" element={<Feed/>}></Route>
                     <Route path="/profile" element={<Profile/>}></Route>
                     <Route path="/post" element={<Post/>}></Route>
                     <Route path="/posting" element={<Posting/>}></Route>

@@ -1,7 +1,9 @@
 import styles from './SearchUser.module.css'
+import {useNavigate} from "react-router-dom";
 function SearchUser(props) {
-return( <div className={styles.wrapper}>
-        <img src={props.imgSrc} className={styles.image}/>
+
+        let navigate= useNavigate();
+return( <div className={styles.wrapper} onClick={()=>navigate(`/profile?id=${props.id}`)}>
         <div className={styles.name}>{props.name}</div>
         </div>
 );

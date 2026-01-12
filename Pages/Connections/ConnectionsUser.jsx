@@ -1,8 +1,9 @@
 import styles from './ConnectionsUser.module.css'
+import {useNavigate} from "react-router-dom";
 function ConnectionsUser(props)
 {
-return ( <div className={styles.wrapper}>
-        <img className={styles.image} src={props.imageSrc}/>
+        let navigate = useNavigate();
+return ( <div className={styles.wrapper} onClick={()=>navigate(`/profile?id=${props.id}`)}>
         <div className={styles.userName}>{props.name}</div>
         </div>
 );

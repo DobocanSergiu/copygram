@@ -1,53 +1,58 @@
 import styles from './FeedPost.module.css'
-import heartIcon from "../../assets/heart.png";
-import heartIconLiked from "../../assets/heartLiked.png";
-import commentIcon from "../../assets/chat.png";
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import CommentModal from "./CommentModal.jsx";
+import {redirect, useNavigate} from "react-router-dom";
 function FeedPost(props) {
 
-    const [nrLikes, setNrLikes] = useState(props.likes);
-    const [postLiked, setPostLiked] = useState(false);
 
-    const [openModal, setOpenModal] = useState(false);
+    let [data, setData] = useState(props.propData);
+    let [image, setImage] = useState(null);
+    let [posterName, setPosterName] = useState();
+    let navigate = useNavigate();
 
-    function likedPost()
-    {
-        setNrLikes(nrLikes+1)
-        setPostLiked(true);
+    useEffect(()=> {
 
-    }
-    function unlikedPost()
-    {
-        setNrLikes(nrLikes-1)
-        setPostLiked(false)
-    }
-    function handleOpenModal()
-    {
-        setOpenModal(true);
-    }
+        const requestOptions= {
+            method:'GET',
+            headers:{"Authorization":"Bearer "+localStorage.getItem('token')}
+        }
 
-    function handleCloseModal()
-    {
-        setOpenModal(false);
-    }
+        fetch(`http://localhost:8828/posts/pictures?post_id=${data.id}`,requestOptions).then(res => res.blob()).then(blob=>{const imageUrl = URL.createObjectURL(blob); setImage(imageUrl)}).catch(error => console.log(error));
+
+
+},[])
+
+    useEffect(()=>{
+
+        fetch(`http://localhost:8890/api/users/get_user_by_id?user_id=${data.user_id}`, {
+            method: "GET",
+            headers: {
+                Authorization: `Bearer ${localStorage.getItem('token')}`,
+            },
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(data => {setPosterName(data.username)})
+            .catch(err => console.error(err));
+
+
+    },[])
     return (
         <div className={styles.wrapper}>
             <div className={styles.header}>
-                <img className={styles.profilePicture}></img>
-                <div className={styles.posterName}>{props.posterName}</div>
+                <div className={styles.posterName} onClick={()=>{navigate(`/profile?id=${data.user_id}`)}}>{posterName}</div>
             </div>
             <div className={styles.imageDiv}>
                 <img
                className={styles.image}
-               src={props.imgSrc}/></div>
+               src={image} onClick={()=>navigate(`/post?id=${data.id}`)}/></div>
             <div className={styles.interactionBar}>
-                {postLiked==false && <img src={heartIcon} className={styles.interactionBarIcons} onClick={likedPost} />}
-                {postLiked==true &&<img src={heartIconLiked} className={styles.interactionBarIcons} onClick={unlikedPost}/> }{nrLikes}
-                <img src={commentIcon} className={styles.interactionBarIcons} onClick={handleOpenModal}/>{props.comments}
-                {openModal && <CommentModal onClose={handleCloseModal} />}
             </div>
-            <div className={styles.postDescription}>{props.description}</div>
+            <div className={styles.postDescription}>{data.description}</div>
         </div>
     );
 

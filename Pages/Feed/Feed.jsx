@@ -3,11 +3,24 @@ import settingsIcon from '../../assets/settings.png'
 import NavigationBar from "../NavigationBar/NavigationBar.jsx";
 import FeedPost from "./FeedPost.jsx";
 import {useNavigate} from "react-router-dom";
-import {useState} from "react";
+import {useEffect, useState} from "react";
 function Feed() {
 
     let navigate= useNavigate();
+    let [postsList, setPostsList] = useState([]);
 
+    useEffect(()=>{
+
+        const requestOptions = {
+            method: "GET",
+            headers:{"Authorization": "Bearer " + localStorage.getItem("token")}
+
+        }
+        fetch('http://localhost:8828/posts/random?posts_count=100',requestOptions).then(response => response.json()).then((data) => {console.log(data);setPostsList(data)}).catch(err => console.error(err));
+
+
+
+    },[])
     return (
         <>
         <div className={styles.wrapper}>
@@ -16,10 +29,7 @@ function Feed() {
             <img src={settingsIcon} className={styles.settingsIcon} onClick={()=>navigate("/settings")} ></img>
         </div>
 
-            <FeedPost posterName="Cool Poster123" imgSrc="https://static.politico.com/dims4/default/aa6cbc8/2147483647/resize/1160x/quality/90/?url=https%3A%2F%2Fstatic.politico.com%2Fc3%2Fe1%2F3aaaa1cb4d3899b13fa2872dcefd%2Fgettyimages-964668972.jpg" likes={66} comments={55} description="This is a cool description. Hello" ></FeedPost>
-            <FeedPost posterName="Cool Poster123" imgSrc="https://static.politico.com/dims4/default/aa6cbc8/2147483647/resize/1160x/quality/90/?url=https%3A%2F%2Fstatic.politico.com%2Fc3%2Fe1%2F3aaaa1cb4d3899b13fa2872dcefd%2Fgettyimages-964668972.jpg" likes={66} comments={55} description="This is a cool description." ></FeedPost>
-            <FeedPost posterName="Cool Poster123" imgSrc="https://static.politico.com/dims4/default/aa6cbc8/2147483647/resize/1160x/quality/90/?url=https%3A%2F%2Fstatic.politico.com%2Fc3%2Fe1%2F3aaaa1cb4d3899b13fa2872dcefd%2Fgettyimages-964668972.jpg" likes={66} comments={55} description="This is a cool description. Hello" ></FeedPost>
-            <FeedPost posterName="Cool Poster123" imgSrc="https://static.politico.com/dims4/default/aa6cbc8/2147483647/resize/1160x/quality/90/?url=https%3A%2F%2Fstatic.politico.com%2Fc3%2Fe1%2F3aaaa1cb4d3899b13fa2872dcefd%2Fgettyimages-964668972.jpg" likes={66} comments={55} description="This is a cool description. Hello" ></FeedPost>
+            {postsList.map((post)=>(<FeedPost propData={post} />))}
             <NavigationBar></NavigationBar>
 
         </div>

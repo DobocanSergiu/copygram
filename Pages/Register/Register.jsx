@@ -1,6 +1,6 @@
 import styles from './Register.module.css'
 import {useState} from "react";
-import {useNavigate} from "react-router-dom";
+import {redirect, useNavigate} from "react-router-dom";
 function Register()
 {
 
@@ -10,10 +10,15 @@ function Register()
     const [inputPassword, setInputPassword] = useState("");
     function handleRegisterButton()
     {
-        if(!(inputEmail===""||inputUsername === "" || inputPassword === ""))
-        {
-            navigate("/login")
-        }
+        const requestOptions = {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: inputUsername,password: inputPassword, email: inputEmail }),
+        };
+        fetch("http://localhost:8890/api/auth/register", requestOptions).then(response => response.json()).then(() => navigate('/login')).catch(err => console.log(err));
+
+
+
 
     }
 

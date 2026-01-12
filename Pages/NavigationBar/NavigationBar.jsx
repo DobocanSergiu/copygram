@@ -10,7 +10,7 @@ function NavigationBar() {
             <img  src={homeIcon} className={styles.iconStyle} onClick={()=>{navigate("/feed")}}/>
             <img src={searchIcon} className={styles.iconStyle} onClick={()=>{navigate("/search")}}/>
             <img src={plusIcon} className={styles.iconStyle} onClick={()=>{navigate("/posting")}}/>
-            <img  className={styles.profilePictureIcon} onClick={()=>{navigate("/profile")}}/>
+            <img  className={styles.profilePictureIcon} onClick={()=>{navigate("/profile"+"?id="+localStorage.getItem("userId"));window.location.reload();}}/>
         </div>
 
     );
